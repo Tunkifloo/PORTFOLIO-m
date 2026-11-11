@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-11T00:00:00Z",
+  "title": "Design System: Adrián Cisneros · Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "graphite-ground": { "role": "neutral", "displayName": "Graphite Ground", "canonical": "hsl(40 9% 6.5%)", "hex": "#12110f", "cssVar": "--background", "tonalRamp": ["#2a2723", "#45423a", "#615c51", "#7d7668", "#979082", "#aea89e", "#d1cec7", "#f3f3f1"] },
+      "pane-graphite": { "role": "neutral", "displayName": "Pane Graphite", "canonical": "hsl(42 8% 9.5%)", "hex": "#1a1916", "cssVar": "--pane", "tonalRamp": ["#292723", "#45423b", "#605c52", "#7c766a", "#959083", "#ada99f", "#d0cec8", "#f3f3f1"] },
+      "pane-raised": { "role": "neutral", "displayName": "Pane Raised", "canonical": "hsl(40 9% 12.5%)", "hex": "#23211d", "cssVar": "--pane-raised", "tonalRamp": ["#2a2723", "#45423a", "#615c51", "#7d7668", "#979082", "#aea89e", "#d1cec7", "#f3f3f1"] },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "hsl(38 9% 17%)", "hex": "#2f2c27", "cssVar": "--border", "tonalRamp": ["#2a2723", "#45413a", "#615b51", "#7d7668", "#978f82", "#aea89e", "#d1cdc7", "#f3f3f1"] },
+      "bone": { "role": "neutral", "displayName": "Bone", "canonical": "hsl(41 33% 89%)", "hex": "#ece6da", "cssVar": "--foreground", "tonalRamp": ["#332b1a", "#55472b", "#77643c", "#99814d", "#b29a66", "#c3b188", "#ddd2bb", "#f6f4ee"] },
+      "ash": { "role": "neutral", "displayName": "Ash", "canonical": "hsl(39 9% 60%)", "hex": "#a29c90", "cssVar": "--muted-foreground", "tonalRamp": ["#2a2723", "#45413a", "#615c51", "#7d7668", "#978f82", "#aea89e", "#d1cdc7", "#f3f3f1"] },
+      "comment-grey": { "role": "neutral", "displayName": "Comment Grey", "canonical": "hsl(39 8% 53%)", "hex": "#918a7e", "cssVar": "--comment", "tonalRamp": ["#292723", "#45413b", "#605b52", "#7c766a", "#958f83", "#ada89f", "#d0cdc8", "#f3f3f1"] },
+      "amber-phosphor": { "role": "primary", "displayName": "Amber Phosphor", "canonical": "hsl(38 92% 56%)", "hex": "#f6aa28", "cssVar": "--primary", "tonalRamp": ["#493003", "#7a4f05", "#ab6f07", "#dc8f09", "#f6a823", "#f8bc54", "#fbd99d", "#fef5e7"] },
+      "amber-ink": { "role": "primary", "displayName": "Amber Ink", "canonical": "hsl(36 60% 7%)", "hex": "#1d1407", "cssVar": "--primary-foreground", "tonalRamp": ["#3d2b0f", "#66471a", "#8f6424", "#b8812e", "#d19a47", "#dbb070", "#ebd2ad", "#faf4eb"] },
+      "sage-ok": { "role": "secondary", "displayName": "Sage OK", "canonical": "hsl(140 24% 64%)", "hex": "#8db99c", "cssVar": "--success", "tonalRamp": ["#1d2f23", "#304f3b", "#446f52", "#578e6a", "#71a883", "#90bb9f", "#c0d8c8", "#eff5f1"] },
+      "ember-error": { "role": "tertiary", "displayName": "Ember Error", "canonical": "hsl(6 70% 62%)", "hex": "#e2685a", "cssVar": "--destructive", "tonalRamp": ["#41110b", "#6c1c13", "#98271b", "#c33222", "#dd4c3c", "#e47467", "#f0afa8", "#fbebe9"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The name in the whoami output; first name bone, surname amber." },
+      "headline": { "displayName": "Headline", "purpose": "Project detail titles (2.25rem, 3.75rem from md) and the contact lead." },
+      "title": { "displayName": "Title", "purpose": "List rows, roles, certificate names, project tiles." },
+      "lead": { "displayName": "Lead", "purpose": "Hero title + tagline and project summaries; tagline continues in ash." },
+      "body": { "displayName": "Body", "purpose": "Long-form overview and bio copy, 62-72ch, bone at 90%." },
+      "command": { "displayName": "Command", "purpose": "Prompts, command buttons, nav, filters, inline action links." },
+      "label": { "displayName": "Label", "purpose": "Pane titles, flags, dates, stack lists; tabular figures." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "All state transitions and the session reveal." },
+      { "name": "command-color", "value": "color/border 200ms ease-out-expo", "purpose": "Command and link hover color shifts." },
+      { "name": "tile-hover", "value": "border-color + arrow translate 300ms ease-out-expo", "purpose": "Project tile hover: amber border at 50%, arrow nudges 2px up-right." },
+      { "name": "session-typing", "value": "220ms lead-in, 28-66ms per character, 180ms before reveal", "purpose": "Prompt command typing, once per route per browser session." },
+      { "name": "session-reveal", "value": "opacity 420ms, transform translateY(6px) 520ms, filter blur(2px) 420ms; stagger 55ms x index (max 14)", "purpose": "Output streaming in after its command; only under html.anim." },
+      { "name": "cursor-blink", "value": "1.1s steps(1) infinite", "purpose": "Amber block cursor; disabled under reduced motion." },
+      { "name": "reduced-motion", "value": "transition/animation 0.01ms, smooth scroll off, cursor static", "purpose": "prefers-reduced-motion: final state shown immediately." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "container-max", "value": "1280px" }
+    ],
+    "focus": { "value": "outline: 2px solid hsl(var(--primary)); outline-offset: 3px; border-radius: 2px", "purpose": "Global :focus-visible." },
+    "selection": { "value": "background: amber-phosphor; color: amber-ink" },
+    "scrollbar": { "value": "thin; thumb hairline with 3px ground border, 10px radius; track transparent" }
+  },
+  "components": [
+    {
+      "name": "Primary Command",
+      "kind": "button",
+      "refersTo": "command-primary",
+      "description": "The single amber-filled action per session block, e.g. ./cv --download.",
+      "html": "<a class=\"ds-cmd ds-cmd-primary\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M12 18v-6\"/><path d=\"m9 15 3 3 3-3\"/></svg>./cv --download</a>",
+      "css": ".ds-cmd { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid hsl(var(--border)); border-radius: 4px; font-family: var(--font-mono), ui-monospace, monospace; font-size: 0.875rem; line-height: 1.25rem; color: hsl(var(--foreground)); text-decoration: none; background: transparent; transition: color 200ms cubic-bezier(0.16,1,0.3,1), border-color 200ms cubic-bezier(0.16,1,0.3,1), background-color 200ms cubic-bezier(0.16,1,0.3,1); } .ds-cmd-primary { background: hsl(var(--primary)); border-color: hsl(var(--primary)); color: hsl(var(--primary-foreground)); } .ds-cmd-primary:hover { background: hsl(var(--primary) / 0.9); color: hsl(var(--primary-foreground)); } .ds-cmd:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Command",
+      "kind": "button",
+      "refersTo": "command",
+      "description": "Outlined secondary command; hover lights border and text amber.",
+      "html": "<a class=\"ds-cmd2\" href=\"#\">cd proyectos<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-cmd2 { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid hsl(var(--border)); border-radius: 4px; font-family: var(--font-mono), ui-monospace, monospace; font-size: 0.875rem; line-height: 1.25rem; color: hsl(var(--foreground)); text-decoration: none; background: transparent; transition: color 200ms cubic-bezier(0.16,1,0.3,1), border-color 200ms cubic-bezier(0.16,1,0.3,1); } .ds-cmd2:hover { border-color: hsl(var(--primary) / 0.6); color: hsl(var(--primary)); } .ds-cmd2:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Flags",
+      "kind": "chip",
+      "refersTo": "flag",
+      "description": "Stack, category and kind markers; production tints amber.",
+      "html": "<div class=\"ds-flags\"><span class=\"ds-flag ds-flag-prod\">producción</span><span class=\"ds-flag\">--web</span><span class=\"ds-flag\">Spring Boot</span><span class=\"ds-flag\">PostgreSQL</span></div>",
+      "css": ".ds-flags { display: flex; flex-wrap: wrap; gap: 6px; } .ds-flag { display: inline-flex; align-items: center; padding: 2px 8px; border: 1px solid hsl(var(--border)); border-radius: 4px; font-family: var(--font-mono), ui-monospace, monospace; font-size: 0.75rem; line-height: 1rem; color: hsl(var(--muted-foreground)); } .ds-flag-prod { border-color: hsl(var(--primary) / 0.5); color: hsl(var(--primary)); }"
+    },
+    {
+      "name": "Filter Flags",
+      "kind": "chip",
+      "refersTo": "filter-flag",
+      "description": "Projects index filter toolbar; active flag is amber-filled with a tabular count.",
+      "html": "<div class=\"ds-filters\" role=\"toolbar\"><button class=\"ds-filter\" aria-pressed=\"true\">todos <span class=\"ds-count\">9</span></button><button class=\"ds-filter\" aria-pressed=\"false\">--ai <span class=\"ds-count\">3</span></button><button class=\"ds-filter\" aria-pressed=\"false\">--web <span class=\"ds-count\">5</span></button></div>",
+      "css": ".ds-filters { display: flex; flex-wrap: wrap; gap: 8px; } .ds-filter { padding: 6px 12px; border: 1px solid hsl(var(--border)); border-radius: 4px; background: transparent; font-family: var(--font-mono), ui-monospace, monospace; font-size: 0.875rem; color: hsl(var(--muted-foreground)); cursor: pointer; transition: color 150ms, border-color 150ms; } .ds-filter:hover { border-color: hsl(var(--primary) / 0.6); color: hsl(var(--foreground)); } .ds-filter[aria-pressed=true] { background: hsl(var(--primary)); border-color: hsl(var(--primary)); color: hsl(var(--primary-foreground)); } .ds-count { font-variant-numeric: tabular-nums; color: hsl(var(--comment)); } .ds-filter[aria-pressed=true] .ds-count { color: inherit; opacity: 0.7; } .ds-filter:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Pane",
+      "kind": "card",
+      "refersTo": "pane",
+      "description": "tmux-style container with a titled hairline rule; no window dots, no shadow.",
+      "html": "<div class=\"ds-pane\"><div class=\"ds-pane-title\">rol</div><p class=\"ds-pane-body\">Arquitectura, backend y despliegue del SaaS completo.</p></div>",
+      "css": ".ds-pane { background: hsl(var(--pane)); border: 1px solid hsl(var(--border)); border-radius: 4px; color: hsl(var(--foreground)); max-width: 320px; } .ds-pane-title { display: flex; align-items: center; gap: 12px; padding: 8px 16px; border-bottom: 1px solid hsl(var(--border)); font-family: var(--font-mono), ui-monospace, monospace; font-size: 0.75rem; color: hsl(var(--muted-foreground)); } .ds-pane-title::after { content: \"\"; height: 1px; flex: 1; background: hsl(var(--border)); } .ds-pane-body { margin: 0; padding: 16px; line-height: 1.625; color: hsl(var(--foreground) / 0.9); font-family: var(--font-sans), system-ui, sans-serif; }"
+    },
+    {
+      "name": "Session Prompt",
+      "kind": "custom",
+      "refersTo": "command",
+      "description": "Signature section heading: sage user, comment punctuation, amber path, bone command, amber block cursor while typing.",
+      "html": "<p class=\"ds-prompt\"><span class=\"ds-u\">guest@acisneros</span><span class=\"ds-c\">:</span><span class=\"ds-p\">~</span><span class=\"ds-c\">$ </span><span class=\"ds-cmdtxt\">ls ~/proyectos --destacados</span><span class=\"ds-cursor\" aria-hidden=\"true\"></span></p>",
+      "css": ".ds-prompt { margin: 0; font-family: var(--font-mono), ui-monospace, monospace; font-size: 0.95rem; line-height: 1.375; color: hsl(var(--foreground)); } .ds-u { color: hsl(var(--success)); } .ds-c { color: hsl(var(--comment)); } .ds-p { color: hsl(var(--primary)); } .ds-cursor { display: inline-block; width: 0.55em; height: 1.05em; margin-left: 2px; transform: translateY(0.15em); background: hsl(var(--primary)); animation: ds-blink 1.1s steps(1) infinite; } @keyframes ds-blink { 50% { opacity: 0; } } @media (prefers-reduced-motion: reduce) { .ds-cursor { animation: none; } }"
+    },
+    {
+      "name": "List Pane Row",
+      "kind": "card",
+      "refersTo": "pane",
+      "description": "git-log style row inside a divided pane: mono date column, grotesk title and ash summary; hover raises tone.",
+      "html": "<ol class=\"ds-list\"><li class=\"ds-row\"><div class=\"ds-date\"><span class=\"ds-dot ds-dot-now\"></span>sep 2026 – actualidad</div><div><h3 class=\"ds-title\">Software Engineer <span class=\"ds-co\">· CorAll</span></h3><p class=\"ds-sum\">Productos propios y sistemas a medida para clientes.</p></div></li><li class=\"ds-row\"><div class=\"ds-date\"><span class=\"ds-dot\"></span>ene 2025 – mar 2025</div><div><h3 class=\"ds-title\">Desarrollador Backend <span class=\"ds-co\">· ONG</span></h3><p class=\"ds-sum\">API para la gestión de voluntarios.</p></div></li></ol>",
+      "css": ".ds-list { list-style: none; margin: 0; padding: 0; background: hsl(var(--pane)); border: 1px solid hsl(var(--border)); border-radius: 4px; overflow: hidden; } .ds-row { display: grid; grid-template-columns: 13rem minmax(0,1fr); gap: 8px 32px; padding: 20px; transition: background-color 150ms; } .ds-row + .ds-row { border-top: 1px solid hsl(var(--border)); } .ds-row:hover { background: hsl(var(--pane-raised)); } .ds-date { font-family: var(--font-mono), ui-monospace, monospace; font-size: 0.75rem; color: hsl(var(--muted-foreground)); font-variant-numeric: tabular-nums; } .ds-dot { display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 9999px; background: hsl(var(--comment)); } .ds-dot-now { background: hsl(var(--primary)); } .ds-title { margin: 0 0 6px; font-family: var(--font-sans), system-ui, sans-serif; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.025em; color: hsl(var(--foreground)); } .ds-co { font-weight: 400; color: hsl(var(--muted-foreground)); } .ds-sum { margin: 0; line-height: 1.625; color: hsl(var(--muted-foreground)); font-family: var(--font-sans), system-ui, sans-serif; }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Sticky mono header: user@host brand, path-style links, active on pane-raised in amber, ES/EN switch.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\"><span class=\"ds-u\">acisneros</span><span class=\"ds-c\">@</span>trujillo</a><nav class=\"ds-links\"><a href=\"#\" aria-current=\"page\">~/</a><a href=\"#\">~/proyectos</a><a href=\"#\">~/sobre-mi</a></nav><div class=\"ds-lang\"><span aria-current=\"true\">ES</span><a href=\"#\">EN</a></div></header>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 24px; height: 56px; padding: 0 16px; border-bottom: 1px solid hsl(var(--border)); background: hsl(var(--background) / 0.8); backdrop-filter: blur(12px); font-family: var(--font-mono), ui-monospace, monospace; font-size: 0.875rem; } .ds-brand { color: hsl(var(--foreground)); text-decoration: none; } .ds-u { color: hsl(var(--success)); } .ds-c { color: hsl(var(--comment)); } .ds-links { display: flex; gap: 4px; } .ds-links a { padding: 6px 10px; border-radius: 4px; color: hsl(var(--muted-foreground)); text-decoration: none; transition: color 150ms; } .ds-links a:hover { color: hsl(var(--foreground)); } .ds-links a[aria-current=page] { background: hsl(var(--pane-raised)); color: hsl(var(--primary)); } .ds-links a:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 3px; } .ds-lang { margin-left: auto; display: flex; border: 1px solid hsl(var(--border)); border-radius: 4px; font-size: 0.75rem; } .ds-lang > * { padding: 4px 8px; text-decoration: none; color: hsl(var(--muted-foreground)); } .ds-lang [aria-current] { color: hsl(var(--primary)); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Live Shell Session",
+    "overview": "The whole site reads as one terminal session that is happening now. Every section opens with a typed prompt (`guest@acisneros:~$ <command>`) and what follows is that command's real output: a name at display scale, an `ls` of projects, a `git log` of experience, a `cat` of certificates, a closing prompt with a blinking amber cursor. The interface is the metaphor, not a decoration on top of it: buttons are commands, filters are flags, containers are tmux-style panes with titled rules.\n\nThe material is warm graphite rather than pure black, lit by a single amber phosphor. Depth comes from three close graphite steps and 1px hairlines, never from glow, gradient or shadow. Mono carries everything that a shell would print (commands, labels, metadata, the display name); a grotesk carries everything a person would read (titles, summaries, long-form copy). The density is calm: generous section rhythm (64px), panes that breathe, reading measures held to 62–72ch.\n\nThe world rejects neon green-on-black, CRT glow and scanlines, and window chrome with traffic-light dots.",
+    "keyCharacteristics": [
+      "One prompt per section; the command is the section heading.",
+      "Warm graphite ground with panes one tonal step lighter and hairline rules.",
+      "Amber phosphor as the only accent: prompts' path, cursor, the filled command, live values.",
+      "Mono for machine voice, Schibsted Grotesk for human voice.",
+      "Flat surfaces; depth is tonal, not shadowed.",
+      "Motion is typing and streaming, once per session, always skippable."
+    ],
+    "rules": [
+      { "name": "The Single Phosphor Rule", "body": "Amber is the only hue that signals \"live or actionable\". No second accent, no blue links, no colored categories; categories are flags in ash.", "section": "colors" },
+      { "name": "The One Filled Command Rule", "body": "Each session block carries at most one amber-filled command (`./cv --download`, the email, the primary project link). Every other action is an outlined command or an amber text link.", "section": "colors" },
+      { "name": "The Sage Means OK Rule", "body": "Sage marks success, identity of the prompt user and present-tense status. It never fills a button.", "section": "colors" },
+      { "name": "The Two Voices Rule", "body": "If a shell would print it, set it in mono; if a person would say it, set it in the grotesk. Project-detail subsection headings are printed as markdown (`## overview`) in mono amber, because that is how the file reads.", "section": "typography" },
+      { "name": "The Tabular Numbers Rule", "body": "Dates, hours, grades and metrics always use tabular figures.", "section": "typography" },
+      { "name": "The No-Glow Rule", "body": "No box-shadow, text-shadow, glow or gradient on any surface; amber is light enough on graphite without bloom.", "section": "elevation" },
+      { "name": "The Tonal Step Rule", "body": "To separate a surface, step one tone up and draw a hairline. Never add a shadow to do it.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do open every new section with a `Session` prompt whose command describes the output honestly (`ls`, `cat`, `git log`).",
+      "Do write actions as commands (`./cv --download`, `cd proyectos`) and filters as flags (`--ai`).",
+      "Do keep one amber-filled command per session block; everything else outlined or as amber text links.",
+      "Do separate surfaces with a tonal step plus a 1px hairline.",
+      "Do title panes with the mono label-and-rule, and frame screenshots with a host-name rule.",
+      "Do set machine output in JetBrains Mono and reading copy in Schibsted Grotesk, with tabular figures for every number.",
+      "Do keep content present in server HTML and gate motion behind the session flag and `prefers-reduced-motion`."
+    ],
+    "donts": [
+      "Don't add glow, text-shadow, box-shadow or gradients to any surface.",
+      "Don't draw red/yellow/green window-chrome dots; panes use the titled rule.",
+      "Don't introduce a second accent hue or green-on-black neon; sage stays a status color.",
+      "Don't use comment grey for anything that must be read as primary content, or below its measured contrast on pane-raised.",
+      "Don't replay session typing on every visit or block reading behind it; it is once per route per session and always skippable."
+    ]
+  }
+}
