@@ -28,3 +28,13 @@ next-env.d.ts
 
 # IDE
 .idea
+# CV personal (no versionar)
+/cv/
+
+# Evidencia local de revisión de diseño
+/.impeccable/review/
+/.impeccable/config.local.json
+
+# Instrucciones locales para asistentes de IA
+CLAUDE.md
+.claude/
