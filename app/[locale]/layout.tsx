@@ -11,6 +11,7 @@ import { SiteFooter } from "@/components/site/site-footer"
 import { CommandPalette } from "@/components/site/command-palette"
 import { AnimScript } from "@/components/site/anim-script"
 import { SkipListener } from "@/components/site/session"
+import { StrokeField } from "@/components/site/stroke-field"
 
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" })
 const sans = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-sans", display: "swap" })
@@ -61,6 +62,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <AnimScript />
       </head>
       <body className="min-h-dvh flex flex-col">
+        <StrokeField />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded focus:bg-primary focus:px-3 focus:py-2 focus:font-mono focus:text-sm focus:text-primary-foreground"
@@ -68,7 +70,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           {locale === "es" ? "Ir al contenido" : "Skip to content"}
         </a>
         <SiteHeader locale={locale} dict={dict} />
-        <main id="main" className="flex-1">
+        <main id="main" className="relative z-10 flex-1">
           {children}
         </main>
         <SiteFooter locale={locale} dict={dict} />

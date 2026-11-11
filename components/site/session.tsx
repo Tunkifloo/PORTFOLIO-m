@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react"
+import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
 
 const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect
@@ -16,10 +17,23 @@ function animating() {
   return typeof document !== "undefined" && document.documentElement.classList.contains("anim")
 }
 
-/** Marca la ruta como vista: la próxima visita en la sesión llega sin animación. */
-export function markSessionSeen() {
+/**
+ * Decide por ruta, también en navegaciones dentro del sitio (el script de <head> solo corre
+ * en la primera carga): se anima si hay movimiento permitido y la ruta no se vio en la sesión.
+ */
+function syncRouteAnimation(pathname: string) {
+  let seen = false
   try {
-    sessionStorage.setItem("ses:" + location.pathname, "1")
+    seen = !!sessionStorage.getItem("ses:" + pathname)
+  } catch {}
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  document.documentElement.classList.toggle("anim", !reduce && !seen)
+}
+
+/** Marca la ruta como vista: la próxima visita en la sesión llega sin animación. */
+export function markSessionSeen(pathname = location.pathname) {
+  try {
+    sessionStorage.setItem("ses:" + pathname, "1")
   } catch {}
 }
 
@@ -48,6 +62,7 @@ type Props = {
  */
 export function Session({ command, children, immediate, path = "~", className, id, headingLevel = "h2", markSeen }: Props) {
   const root = useRef<HTMLElement>(null)
+  const pathname = usePathname()
   const [typed, setTyped] = useState(command)
   const [typing, setTyping] = useState(false)
   const done = useRef(false)
@@ -61,11 +76,12 @@ export function Session({ command, children, immediate, path = "~", className, i
       el.style.setProperty("--i", String(Math.min(i, 14)))
       el.classList.add("is-in")
     })
-    if (markSeen) markSessionSeen()
+    if (markSeen) markSessionSeen(pathname)
   }
 
   useIsoLayoutEffect(() => {
     window.__sesReady = true
+    syncRouteAnimation(pathname)
     if (!animating()) {
       done.current = true
       return
@@ -145,19 +161,27 @@ export function Session({ command, children, immediate, path = "~", className, i
   )
 }
 
-/** Escucha Enter/Esc y clics para saltar la animación de toda la página. */
+/**
+ * Enter/Esc o un clic/tap saltan la animación de la página.
+ * Se usa `click` y no `pointerdown`: en móvil, empezar a hacer scroll con el dedo dispara
+ * pointerdown y cancelaba todas las animaciones al primer toque.
+ */
 export function SkipListener() {
   useEffect(() => {
-    if (!animating()) return
     const onKey = (e: KeyboardEvent) => {
+      if (!animating()) return
+      const t = e.target as HTMLElement
+      if (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName)) return
       if (e.key === "Escape" || e.key === "Enter") skipAll()
     }
-    const onClick = () => skipAll()
+    const onClick = () => {
+      if (animating()) skipAll()
+    }
     window.addEventListener("keydown", onKey)
-    window.addEventListener("pointerdown", onClick, { once: true })
+    window.addEventListener("click", onClick)
     return () => {
       window.removeEventListener("keydown", onKey)
-      window.removeEventListener("pointerdown", onClick)
+      window.removeEventListener("click", onClick)
     }
   }, [])
   return null

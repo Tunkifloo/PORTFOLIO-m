@@ -11,7 +11,7 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
     { href: `mailto:${profile.email}`, label: profile.email, icon: Mail },
   ]
   return (
-    <footer className="mt-24 border-t">
+    <footer className="relative z-10 mt-24 border-t bg-background/80">
       <div className="container flex flex-col gap-4 py-8 font-mono text-xs text-muted-foreground md:flex-row md:items-center md:justify-between">
         <p>
           <span className="text-comment"># </span>
