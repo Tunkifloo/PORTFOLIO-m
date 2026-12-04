@@ -5,7 +5,7 @@ const es = {
   meta: {
     title: "Adrián Cisneros · Desarrollador Full Stack",
     description:
-      "Desarrollador Full Stack con formación en Arquitectura de Software. Java, Spring Boot, Python y TypeScript. Software Engineer en CorAll D&R, Trujillo, Perú.",
+      "Desarrollador Full Stack con formación en Arquitectura de Software. Java, Spring Boot, Python y TypeScript. Disponible para nuevas oportunidades. Trujillo, Perú.",
     projects: "Proyectos",
     about: "Sobre mí",
     services: "Servicios",
@@ -120,7 +120,7 @@ const en: Dict = {
   meta: {
     title: "Adrián Cisneros · Full Stack Developer",
     description:
-      "Full Stack developer with Software Architecture training. Java, Spring Boot, Python and TypeScript. Software Engineer at CorAll D&R, Trujillo, Peru.",
+      "Full Stack developer with Software Architecture training. Java, Spring Boot, Python and TypeScript. Open to new opportunities. Trujillo, Peru.",
     projects: "Projects",
     about: "About",
     services: "Services",

@@ -11,7 +11,7 @@ export const projects: Project[] = [
     featured: 1,
     kind: "production",
     category: "web",
-    period: { start: "2026-10" },
+    period: { start: "2026-10", end: "2026-11" },
     title: { es: "Parkio: SaaS para cocheras", en: "Parkio: parking lot SaaS" },
     summary: {
       es: "SaaS que registra ingresos por placa, calcula el cobro y muestra la caja en vivo. Lo comercializa CorAll.",
@@ -241,7 +241,7 @@ export const projects: Project[] = [
     slug: "ong-management",
     kind: "freelance",
     category: "cloud",
-    period: { start: "2025-01", end: "2025-03" },
+    period: { start: "2024-01", end: "2025-03" },
     title: { es: "Gestión de voluntarios para una ONG", en: "NGO volunteer management" },
     summary: {
       es: "API en Spring Boot para Make The Difference, con la infraestructura en AWS y Cloudflare definida con Terraform.",
@@ -288,7 +288,7 @@ export const projects: Project[] = [
     slug: "therapeutic-management",
     kind: "freelance",
     category: "web",
-    period: { start: "2024-08", end: "2025-01" },
+    period: { start: "2024-02", end: "2025-09" },
     title: { es: "Plenamente: sistema para un centro de terapias", en: "Plenamente: therapy center system" },
     summary: {
       es: "Inventario médico, horarios del personal y pacientes. Lideré un equipo de 5 desarrolladores.",

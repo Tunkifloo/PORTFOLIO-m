@@ -13,20 +13,20 @@ export const profile = {
     en: "with Software Architecture training",
   } satisfies L,
   current: {
-    es: "Software Engineer en CorAll D&R",
-    en: "Software Engineer at CorAll D&R",
+    es: "Freelance · Disponible para nuevas oportunidades",
+    en: "Freelance · Open to new opportunities",
   } satisfies L,
   location: { es: "Trujillo, Perú", en: "Trujillo, Peru" } satisfies L,
   bio: {
     es: [
       "Desarrollador Full Stack con especialización en Arquitectura de Software (TECSUP). Trabajo principalmente con Java y Spring Boot, Python y TypeScript (Angular, React).",
-      "En CorAll D&R desarrollo productos y sistemas a medida para clientes: un SaaS para cocheras, módulos de ERP, facturación electrónica y automatizaciones de WhatsApp con agentes de IA.",
-      "Antes trabajé como freelance para una ONG y un centro de terapias, y en la universidad hice proyectos de visión computacional y sistemas multiagente.",
+      "He desarrollado productos y sistemas a medida: un SaaS para cocheras, módulos de ERP, facturación electrónica y automatizaciones de WhatsApp con agentes de IA.",
+      "Ahora trabajo como freelance y busco un equipo al que sumarme. En la universidad hice proyectos de visión computacional y sistemas multiagente.",
     ],
     en: [
       "Full Stack developer with a specialization in Software Architecture (TECSUP). I work mainly with Java and Spring Boot, Python and TypeScript (Angular, React).",
-      "At CorAll D&R I build products and custom systems for clients: a parking SaaS, ERP modules, e-invoicing, and WhatsApp automations with AI agents.",
-      "Before that I freelanced for an NGO and a therapy center, and at university I built computer vision projects and multi-agent systems.",
+      "I have built products and custom systems: a parking SaaS, ERP modules, e-invoicing, and WhatsApp automations with AI agents.",
+      "I currently freelance and I am looking for a team to join. At university I built computer vision projects and multi-agent systems.",
     ],
   } satisfies L<string[]>,
   photo: { avatar: "/profile/avatar.webp", portrait: "/profile/portrait.webp" },
@@ -50,6 +50,7 @@ export const skills: { group: L; items: string[] }[] = [
   { group: { es: "Frameworks", en: "Frameworks" }, items: ["Spring Boot", "FastAPI", "Angular", "React", "Next.js", "Astro"] },
   { group: { es: "Datos e infraestructura", en: "Data and infrastructure" }, items: ["PostgreSQL", "MySQL", "Docker", "AWS", "Git"] },
   { group: { es: "IA y automatización", en: "AI and automation" }, items: ["LangChain", "LangGraph", "OpenCV", "YOLOv8", "WhatsApp API"] },
+  { group: { es: "También he trabajado con", en: "Also worked with" }, items: ["C#", ".NET", "ASP.NET"] },
   { group: { es: "Prácticas", en: "Practices" }, items: ["REST APIs", "Hexagonal", "DDD", "Testing", "Scrum"] },
 ]
 

@@ -28,6 +28,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     ["frameworks", stackOf("Frameworks")],
     [locale === "es" ? "datos" : "data", stackOf("Data and infrastructure")],
     [locale === "es" ? "ia" : "ai", stackOf("AI and automation")],
+    [locale === "es" ? "también" : "also", stackOf("Also worked with")],
     [locale === "es" ? "enfoque" : "focus", locale === "es" ? "arquitectura · IA aplicada" : "architecture · applied AI"],
     [locale === "es" ? "idiomas" : "langs", "es · en (B2)"],
   ]
