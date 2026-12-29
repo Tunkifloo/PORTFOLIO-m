@@ -2,13 +2,15 @@ import type { L } from "@/lib/i18n/config"
 
 /**
  * Investigación: tesis y artículo derivado. Las cifras salen de la tesis (N = 62) y del manuscrito.
- * El artículo está en revisión: no se publica el PDF ni se dice "publicado" hasta que lo acepten.
+ * El artículo está en revisión: se muestra la versión enviada, con el aviso de IEEE, y nunca se dice
+ * "publicado". Si lo aceptan, IEEE exige reemplazar ese PDF por la versión aceptada con su DOI.
  */
-export type Person = { name: string; orcid: string; role: L }
+/** `displayName` agrega el grado académico, que se abrevia distinto en cada idioma. */
+export type Person = { name: string; displayName?: L; orcid: string; role: L }
 
 const adrian: Person = { name: "Adrián Nicolás Cisneros Bartra", orcid: "0009-0004-0800-8055", role: { es: "Autor", en: "Author" } }
 const alfredo: Person = { name: "Alfredo Rogger Guzmán Moscol", orcid: "0009-0000-6136-5829", role: { es: "Autor", en: "Author" } }
-const walter: Person = { name: "Walter Manuel Cueva Chávez", orcid: "0000-0001-9660-6354", role: { es: "Asesor de tesis", en: "Thesis advisor" } }
+const walter: Person = { name: "Walter Manuel Cueva Chávez", displayName: { es: "Ms. Walter Manuel Cueva Chávez", en: "Walter Manuel Cueva Chávez, MSc" }, orcid: "0000-0001-9660-6354", role: { es: "Asesor de tesis", en: "Thesis advisor" } }
 
 export const research = {
   /** ORCID tomados del informe de tesis y verificados en orcid.org. */
@@ -48,6 +50,39 @@ export const research = {
       detail: { es: "Enviado a IEEE Transactions on Education · en inglés", en: "Submitted to IEEE Transactions on Education" },
     },
   ] satisfies { id: string; type: L; title: L; authors: Person[]; status: L; done: boolean; detail: L }[],
+  /** Versión enviada, para leer en la web. Sin correos ni nombres de los jueces. Cifras del manuscrito. */
+  paper: {
+    pdf: "/papers/low-code-mlops-acceptance-preprint.pdf",
+    data: "https://drive.google.com/drive/folders/1uQGCg3V8xtCAhAXn7-sylwtaVW2xUpN4",
+    notice: {
+      es: "Versión enviada, en revisión. La revista aún no la ha aceptado y puede cambiar.",
+      en: "Submitted version, under review. The journal has not accepted it yet and it may change.",
+    },
+    omitted: {
+      es: "Esta copia omite los correos de los autores y los nombres de los jueces.",
+      en: "This copy leaves out the authors' emails and the judges' names.",
+    },
+    facts: {
+      es: [["Revista", "IEEE Transactions on Education"], ["Manuscrito", "TE-2026-000609"], ["Enviado", "26 nov 2026"], ["Formato", "7 páginas, en inglés"]],
+      en: [["Journal", "IEEE Transactions on Education"], ["Manuscript", "TE-2026-000609"], ["Submitted", "Nov 26, 2026"], ["Format", "7 pages"]],
+    },
+    abstract: {
+      es: "Las plataformas MLOps se evalúan casi siempre con métricas técnicas, y se sabe poco de cómo las reciben los estudiantes. El artículo compara las respuestas de los mismos 62 estudiantes después de recorrer un cuaderno de código y después de usar una plataforma low-code, y las complementa con los registros de la plataforma.",
+      en: "MLOps platforms are almost always evaluated with technical metrics, and little is known about how students respond to them. The article compares answers from the same 62 students after walking through a code notebook and after using a low-code platform, and complements them with the platform's logs.",
+    },
+    questions: {
+      es: [
+        ["¿Cambia la aceptación entre el cuaderno y la plataforma?", "Pasó de 3.44 a 4.46 sobre 5. Subió en 52 de los 62 estudiantes y bajó en 7."],
+        ["¿Cambia la carga mental?", "Pasó de 63.76 a 19.84 sobre 100. De 31 estudiantes, 29 reportaron menos carga."],
+        ["¿De qué depende la mejora?", "Del punto de partida: 2.45 puntos en quienes valoraban poco el cuaderno y 0.11 en quienes ya lo valoraban alto. Al descontar ese punto de partida, la relación con la menor carga mental dejó de ser significativa."],
+      ],
+      en: [
+        ["Does acceptance differ between the notebook and the platform?", "It went from 3.44 to 4.46 out of 5. It rose for 52 of the 62 students and fell for 7."],
+        ["Does mental workload differ?", "It went from 63.76 to 19.84 out of 100. Of 31 students, 29 reported less workload."],
+        ["What is the gain related to?", "The starting point: 2.45 points for students who rated the notebook low, and 0.11 for those who already rated it high. After adjusting for that starting point, the link with lower workload was no longer significant."],
+      ],
+    },
+  } satisfies { pdf: string; data: string; notice: L; omitted: L; facts: L<[string, string][]>; abstract: L; questions: L<[string, string][]> },
   contributions: [
     {
       title: { es: "Tecnológica", en: "Technological" },

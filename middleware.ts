@@ -27,5 +27,5 @@ export function middleware(req: NextRequest) {
 
 export const config = {
   // Todo menos archivos estáticos, internals de Next y la API de imágenes OG.
-  matcher: ["/((?!_next/|api/|certs/|project/|profile/|education/|cv/|.*\\..*).*)"],
+  matcher: ["/((?!_next/|api/|certs/|project/|profile/|education/|cv/|papers/|.*\\..*).*)"],
 }

@@ -1,8 +1,11 @@
+import Link from "next/link"
+import { getDictionary, href } from "@/lib/i18n/dictionary"
 import { research } from "@/lib/content/research"
 import type { Locale } from "@/lib/i18n/config"
 
 /** Tesis y artículo, con su estado real. */
 export function ResearchOutputs({ locale }: { locale: Locale }) {
+  const d = getDictionary(locale).research
   return (
     <ul className="divide-y">
       {research.outputs.map((o) => (
@@ -23,6 +26,11 @@ export function ResearchOutputs({ locale }: { locale: Locale }) {
               ))}
             </p>
             <p className="text-sm text-muted-foreground">{o.detail[locale]}</p>
+            {o.id === "article" && (
+              <Link href={`${href("/research", locale)}#${d.paperId}`} className="inline-block py-1 font-mono text-xs text-primary hover:underline">
+                {d.readPaper}
+              </Link>
+            )}
           </div>
           <p className="flex items-center gap-2 self-start font-mono text-xs text-foreground/90">
             <span aria-hidden className={`h-2 w-2 shrink-0 rounded-full ${o.done ? "bg-success" : "bg-primary"}`} />

@@ -131,7 +131,7 @@ export const projects: Project[] = [
   {
     slug: "synapseops",
     featured: 2,
-    kind: "academic",
+    kind: "research",
     category: "ai",
     period: { start: "2026-04", end: "2026-08" },
     title: { es: "SynapseOps: plataforma MLOps low-code", en: "SynapseOps: low-code MLOps platform" },
@@ -140,8 +140,8 @@ export const projects: Project[] = [
       en: "Web platform to train, deploy and monitor computer vision models from a canvas, with no infrastructure setup. It is the software behind my thesis.",
     },
     role: {
-      es: "Jefe de proyecto y arquitecto principal, en un equipo de dos con Alfredo Guzmán. Definimos y desarrollamos la plataforma con la asesoría del Ms. Walter Cueva.",
-      en: "Project manager and lead architect in a team of two with Alfredo Guzmán. We designed and built the platform, advised by Walter Cueva, MSc.",
+      es: "Jefe de proyecto y arquitecto principal, en un equipo de dos. Definimos la arquitectura y desarrollamos la plataforma completa.",
+      en: "Project manager and lead architect in a team of two. We designed the architecture and built the whole platform.",
     },
     overview: {
       es: [

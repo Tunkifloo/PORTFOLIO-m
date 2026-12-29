@@ -10,6 +10,7 @@ import { Session } from "@/components/site/session"
 import { BeforeAfter } from "@/components/site/before-after"
 import { ResearchOutputs } from "@/components/site/research-outputs"
 import { ResearchPeople } from "@/components/site/research-people"
+import { ResearchPaper } from "@/components/site/research-paper"
 import { VideoEmbed } from "@/components/site/video-embed"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -46,6 +47,10 @@ export default async function ResearchPage({ params }: { params: Promise<{ local
           <h2 className="text-xl font-semibold tracking-tight">{d.research.peopleTitle}</h2>
           <ResearchPeople locale={locale} />
         </section>
+      </Session>
+
+      <Session command={d.research.paperCommand} className="space-y-6">
+        <ResearchPaper locale={locale} />
       </Session>
 
       <Session command={d.research.resultsCommand} className="space-y-6">

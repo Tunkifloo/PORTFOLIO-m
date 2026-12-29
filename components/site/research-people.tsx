@@ -8,7 +8,7 @@ export function ResearchPeople({ locale, compact }: { locale: Locale; compact?: 
     <ul className={cn("grid", compact ? "gap-3 text-sm" : "gap-px overflow-hidden rounded-md border bg-border md:grid-cols-3")}>
       {research.people.map((p) => (
         <li key={p.orcid} className={cn(!compact && "space-y-1 bg-pane p-5")}>
-          <p className={cn("text-pretty leading-snug", !compact && "font-semibold tracking-tight")}>{p.name}</p>
+          <p className={cn("text-pretty leading-snug", !compact && "font-semibold tracking-tight")}>{p.displayName?.[locale] ?? p.name}</p>
           <p className="text-sm text-muted-foreground">{p.role[locale]}</p>
           <a
             href={`https://orcid.org/${p.orcid}`}

@@ -4,10 +4,10 @@ import * as Dialog from "@radix-ui/react-dialog"
 import { ExternalLink, FileText, ShieldCheck, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 
-type Labels = { view: string; external: string; verify: string; close: string; mobileHint: string }
+type Labels = { view: string; external: string; verify?: string; close: string; mobileHint: string }
 
 /**
- * Visor de certificados: el PDF se ve dentro de la página y "abrir externo" lleva a la URL
+ * Visor de PDF para certificados y para el artículo (con `note` como aviso fijo): el PDF se ve dentro de la página y "abrir externo" lleva a la URL
  * pública del archivo (/certs/…pdf), la misma que se enlaza desde el CV. No cambies esas rutas.
  */
 export function CertViewer({
@@ -18,14 +18,23 @@ export function CertViewer({
   verifyUrl,
   labels,
   className,
+  triggerClassName,
+  note,
+  toolbar,
 }: {
   title: string
   issuer: string
   date: string
   pdfPath: string
-  verifyUrl: string
+  verifyUrl?: string
   labels: Labels
   className?: string
+  /** Reemplaza el estilo de enlace discreto del botón que abre el visor. */
+  triggerClassName?: string
+  /** Aviso siempre visible bajo el título. */
+  note?: string
+  /** Muestra la barra del lector del navegador (zoom, búsqueda, páginas). */
+  toolbar?: boolean
 }) {
   const src = encodeURI(pdfPath)
   return (
@@ -33,7 +42,7 @@ export function CertViewer({
       <Dialog.Trigger asChild>
         <button
           type="button"
-          className={cn("inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground", className)}
+          className={triggerClassName ?? cn("inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground", className)}
         >
           <FileText className="h-3.5 w-3.5" aria-hidden /> {labels.view}
         </button>
@@ -52,9 +61,11 @@ export function CertViewer({
               </p>
             </div>
             <div className="flex shrink-0 items-center gap-2 font-mono text-xs">
-              <a href={verifyUrl} target="_blank" rel="noopener noreferrer" className="hidden items-center gap-1.5 rounded border px-2.5 py-1.5 text-primary hover:border-primary/60 sm:inline-flex">
-                <ShieldCheck className="h-3.5 w-3.5" aria-hidden /> {labels.verify}
-              </a>
+              {verifyUrl && (
+                <a href={verifyUrl} target="_blank" rel="noopener noreferrer" className="hidden items-center gap-1.5 rounded border px-2.5 py-1.5 text-primary hover:border-primary/60 sm:inline-flex">
+                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden /> {labels.verify}
+                </a>
+              )}
               <a href={src} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded border border-primary bg-primary px-2.5 py-1.5 text-primary-foreground hover:bg-primary/90">
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden /> {labels.external}
               </a>
@@ -63,8 +74,9 @@ export function CertViewer({
               </Dialog.Close>
             </div>
           </div>
+          {note && <p className="border-b px-4 py-2 text-sm leading-snug text-primary md:px-5">{note}</p>}
           <div className="relative flex-1 bg-background">
-            <iframe src={`${src}#toolbar=0&navpanes=0&view=FitH`} title={title} className="h-full w-full border-0" />
+            <iframe src={`${src}#toolbar=${toolbar ? 1 : 0}&navpanes=0&view=FitH`} title={title} className="h-full w-full border-0" />
             <div className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center md:hidden">
               <a href={src} target="_blank" rel="noopener noreferrer" className="cmd cmd-primary pointer-events-auto text-xs">
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden /> {labels.mobileHint}

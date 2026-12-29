@@ -2,7 +2,7 @@ import type { L } from "@/lib/i18n/config"
 
 export type ProjectCategory = "ai" | "web" | "mobile" | "cloud"
 /** Contexto del proyecto: separa lo que es trabajo de lo que es académico o personal. */
-export type ProjectKind = "production" | "freelance" | "academic" | "personal"
+export type ProjectKind = "production" | "freelance" | "research" | "academic" | "personal"
 
 export type Period = { start: string; end?: string } // "2025-06"; end ausente = actualidad
 

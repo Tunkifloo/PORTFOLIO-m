@@ -25,10 +25,12 @@ export function VideoEmbed({ youtubeId, title, duration, poster, labels }: { you
       </figure>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-background/90 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
-        {/* El ancho también se limita por el alto: en horizontal el video entra completo. */}
+        {/* El ancho también se limita por el alto: en horizontal el video entra completo.
+            Se centra con márgenes, sin transform ni animación: el iframe de YouTube es otro
+            proceso y así el navegador no tiene que reescalarlo. */}
         <Dialog.Content
           aria-describedby={undefined}
-          className="fixed left-1/2 top-1/2 z-50 w-[min(calc(100vw-1rem),72rem,calc((100dvh-6rem)*16/9))] min-w-[min(calc(100vw-1rem),20rem)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-md border bg-pane data-[state=open]:animate-in data-[state=open]:fade-in-0"
+          className="fixed inset-0 z-50 m-auto h-fit w-[min(calc(100vw-1rem),72rem,calc((100dvh-6rem)*16/9))] min-w-[min(calc(100vw-1rem),20rem)] overflow-hidden rounded-md border bg-pane"
         >
           <div className="flex items-center gap-3 border-b px-4 py-2.5">
             <Dialog.Title className="min-w-0 flex-1 truncate font-sans text-sm font-semibold tracking-tight md:text-base">{title}</Dialog.Title>
@@ -45,13 +47,13 @@ export function VideoEmbed({ youtubeId, title, duration, poster, labels }: { you
               <X className="h-4 w-4" aria-hidden />
             </Dialog.Close>
           </div>
-          <div className="aspect-video bg-background">
+          <div className="relative aspect-video bg-background">
             <iframe
               src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&playsinline=1`}
               title={title}
               allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
               allowFullScreen
-              className="h-full w-full border-0"
+              className="absolute inset-0 block h-full w-full border-0"
             />
           </div>
         </Dialog.Content>

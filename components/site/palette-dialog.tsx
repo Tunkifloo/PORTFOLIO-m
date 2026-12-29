@@ -10,6 +10,7 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command"
+import { DialogDescription, DialogTitle } from "@/components/ui/dialog"
 import type { Locale } from "@/lib/i18n/config"
 import { href, type Dictionary } from "@/lib/i18n/dictionary"
 
@@ -38,6 +39,8 @@ export default function PaletteDialog({ locale, dict, projects, email, cv, open,
 
   return (
     <CommandDialog open={open} onOpenChange={setOpen}>
+      <DialogTitle className="sr-only">{dict.nav.palette}</DialogTitle>
+      <DialogDescription className="sr-only">{dict.palette.placeholder}</DialogDescription>
       <CommandInput placeholder={dict.palette.placeholder} className="font-mono" />
       <CommandList className="font-mono">
         <CommandEmpty>{dict.palette.empty}</CommandEmpty>
