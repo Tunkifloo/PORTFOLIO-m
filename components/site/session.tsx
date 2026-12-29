@@ -58,7 +58,8 @@ type Props = {
 /**
  * Una sección = un comando y su salida. El HTML del servidor trae todo visible;
  * en el cliente, si html.anim está activo, el comando se escribe y luego la salida
- * ([data-reveal]) aparece escalonada.
+ * ([data-reveal]) aparece escalonada. El título y la descripción de cada página van sin
+ * data-reveal a propósito: se ven de inmediato, sin esperar al tecleo (importa en móvil).
  */
 export function Session({ command, children, immediate, path = "~", className, id, headingLevel = "h2", markSeen }: Props) {
   const root = useRef<HTMLElement>(null)
@@ -101,16 +102,18 @@ export function Session({ command, children, immediate, path = "~", className, i
       started = true
       setTyping(true)
       let n = 0
+      // Todo el comando se escribe en ~0.5 s como máximo: el contenido no espera a los comandos largos.
+      const pace = Math.min(38, 480 / command.length)
       const step = () => {
         n++
         setTyped(command.slice(0, n))
         if (n < command.length) {
-          timer = setTimeout(step, 28 + Math.random() * 38)
+          timer = setTimeout(step, pace * (0.6 + Math.random() * 0.8))
         } else {
-          timer = setTimeout(reveal, 180)
+          timer = setTimeout(reveal, 90)
         }
       }
-      timer = setTimeout(step, 220)
+      timer = setTimeout(step, immediate ? 60 : 160)
     }
 
     const onSkip = () => {

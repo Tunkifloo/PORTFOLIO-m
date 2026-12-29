@@ -7,11 +7,13 @@ import { profile, skills } from "@/lib/content/profile"
 import { featuredProjects } from "@/lib/content/projects"
 import { experience } from "@/lib/content/experience"
 import { certifications } from "@/lib/content/certifications"
+import { research } from "@/lib/content/research"
 import { services } from "@/lib/content/services"
 import { IdeaPrompt } from "@/components/site/idea-prompt"
 import { Session } from "@/components/site/session"
 import { CertViewer } from "@/components/site/cert-viewer"
 import { ProjectTile } from "@/components/site/project-tile"
+import { ResearchOutputs } from "@/components/site/research-outputs"
 import { CopyEmail } from "@/components/site/copy-email"
 import { notFound } from "next/navigation"
 
@@ -20,7 +22,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   if (!isLocale(raw)) notFound()
   const locale: Locale = raw
   const d = getDictionary(locale)
-  const [lead, ...rest] = featuredProjects
 
   const stackOf = (en: string) => skills.find((s) => s.group.en === en)?.items.join(" · ") ?? ""
   const facts: [string, string][] = [
@@ -49,21 +50,21 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           >
             <div className="grid items-end gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)]">
               <div className="space-y-6">
-                <h1 data-reveal className="font-mono text-[clamp(2.5rem,7.2vw,5.75rem)] font-medium leading-[0.95] tracking-[-0.04em]">
+                <h1 className="font-mono text-[clamp(2.5rem,7.2vw,5.75rem)] font-medium leading-[0.95] tracking-[-0.04em]">
                   {profile.name.split(" ")[0]}
                   <br />
                   <span className="text-primary">{profile.name.split(" ").slice(1).join(" ")}</span>
                 </h1>
-                <p data-reveal className="max-w-2xl text-balance text-xl leading-snug md:text-2xl">
+                <p className="max-w-2xl text-balance text-xl leading-snug md:text-2xl">
                   {title} <span className="text-muted-foreground">{profile.tagline[locale]}.</span>
                 </p>
-                <p data-reveal className="flex items-start gap-2.5 font-mono text-sm text-muted-foreground">
+                <p className="flex items-start gap-2.5 font-mono text-sm text-muted-foreground">
                   <span aria-hidden className="mt-[0.45em] h-2 w-2 shrink-0 rounded-full bg-success" />
                   <span>
                     {profile.current[locale]} · {profile.location[locale]}
                   </span>
                 </p>
-                <div data-reveal className="flex flex-wrap gap-3 pt-1">
+                <div className="flex flex-wrap gap-3 pt-1">
                   <a href={profile.cv[locale]} download className="cmd cmd-primary">
                     <FileDown className="h-4 w-4" aria-hidden />
                     {d.hero.downloadCv}
@@ -141,16 +142,27 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
       {/* destacados */}
       <Session command={d.home.featured} className="space-y-6 py-16">
-        <div className="grid gap-5 lg:grid-cols-12">
-          <ProjectTile project={lead} locale={locale} dict={d} size="lg" priority className="lg:col-span-7" />
-          <div className="grid gap-5 lg:col-span-5">
-            {rest.map((p) => (
-              <ProjectTile key={p.slug} project={p} locale={locale} dict={d} />
-            ))}
-          </div>
+        <div className="grid gap-5 lg:grid-cols-2">
+          {featuredProjects.map((p) => (
+            <ProjectTile key={p.slug} project={p} locale={locale} dict={d} size="lg" />
+          ))}
         </div>
         <Link data-reveal href={href("/projects", locale)} className="inline-flex items-center gap-2 font-mono text-sm text-primary hover:underline">
           {d.home.allProjects} <ArrowRight className="h-4 w-4" aria-hidden />
+        </Link>
+      </Session>
+
+      {/* investigación */}
+      <Session command={d.home.research} className="space-y-6 py-16">
+        <div data-reveal className="space-y-3">
+          <h3 className="max-w-3xl text-balance text-3xl font-semibold leading-tight tracking-tight md:text-4xl">{research.title[locale]}</h3>
+          <p className="max-w-[68ch] text-pretty leading-relaxed text-muted-foreground">{research.summary[locale]}</p>
+        </div>
+        <div data-reveal className="pane overflow-hidden">
+          <ResearchOutputs locale={locale} />
+        </div>
+        <Link data-reveal href={href("/research", locale)} className="inline-flex items-center gap-2 font-mono text-sm text-primary hover:underline">
+          {d.home.researchMore} <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
       </Session>
 

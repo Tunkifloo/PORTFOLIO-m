@@ -30,7 +30,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
   return (
     <div className="container space-y-24 py-12 md:py-16">
       <Session command={d.services.command} immediate markSeen headingLevel="p" path={`~/${d.nav.services}`} className="space-y-10">
-        <div data-reveal className="space-y-4">
+        <div className="space-y-4">
           <h1 className="font-mono text-4xl font-medium leading-[0.95] tracking-[-0.04em] md:text-6xl">{d.meta.services}</h1>
           <p className="max-w-[64ch] text-pretty text-lg leading-relaxed text-muted-foreground">{d.services.lead}</p>
         </div>

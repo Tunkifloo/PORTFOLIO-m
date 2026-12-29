@@ -17,6 +17,7 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
     { path: "/", label: "~/" },
     { path: "/services", label: `~/${dict.nav.services}` },
     { path: "/projects", label: `~/${dict.nav.projects}` },
+    { path: "/research", label: `~/${dict.nav.research}` },
     { path: "/about", label: `~/${dict.nav.about}` },
   ]
   const isActive = (p: string) => (p === "/" ? rest === "/" : rest.startsWith(p))

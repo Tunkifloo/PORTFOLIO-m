@@ -12,12 +12,15 @@ export type ProjectCover =
   | { type: "image"; src: string; alt: L; fit?: "cover" | "contain" }
   | { type: "terminal"; title: string; lines: { prompt?: boolean; text: string; tone?: "ok" | "muted" }[] }
 
+export type ProjectVideo = { youtubeId: string; title: L; duration: string; poster: string }
+export type ProjectShot = { src: string; width: number; height: number; alt: L; caption: L }
+
 export type ArchNode = { id: string; label: string | L; group: "client" | "service" | "data" | "external" }
 export type Architecture = { nodes: ArchNode[]; edges: [string, string][] }
 
 export type Project = {
   slug: string
-  /** Orden en la portada (1, 2, 3). Sin valor = no destacado. */
+  /** Orden en la portada (1, 2). Sin valor = no destacado. */
   featured?: number
   kind: ProjectKind
   category: ProjectCategory
@@ -31,9 +34,12 @@ export type Project = {
   links: ProjectLink[]
   cover: ProjectCover
   logo?: string
+  videos?: ProjectVideo[]
+  shots?: ProjectShot[]
   architecture?: Architecture
   /** Cifras que se pueden respaldar (repo, reporte, URL). */
   facts?: { label: L; value: string }[]
+  factsNote?: L
 }
 
 export type Experience = {

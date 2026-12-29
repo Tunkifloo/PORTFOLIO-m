@@ -31,17 +31,17 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
     <div className="container space-y-24 py-12 md:py-16">
       <Session command={d.about.command} immediate markSeen headingLevel="p" path={`~/${d.nav.about}`} className="space-y-8">
         <div className="grid items-start gap-10 md:grid-cols-[15rem_minmax(0,1fr)] lg:gap-14">
-          <div data-reveal className="pane w-40 overflow-hidden sm:w-48 md:w-auto">
+          <div className="pane w-40 overflow-hidden sm:w-48 md:w-auto">
             <div className="relative aspect-[4/5]">
               <Image src={profile.photo.portrait} alt={d.about.photoAlt} fill sizes="(min-width: 768px) 240px, 100vw" className="object-cover object-top" priority />
             </div>
             <div className="border-t px-4 py-2.5 font-mono text-xs text-muted-foreground">{profile.location[locale]}</div>
           </div>
           <div className="space-y-6">
-            <h1 data-reveal className="text-balance font-mono text-4xl font-medium leading-[0.95] tracking-[-0.04em] md:text-6xl">
+            <h1 className="text-balance font-mono text-4xl font-medium leading-[0.95] tracking-[-0.04em] md:text-6xl">
               {profile.name}
             </h1>
-            <p data-reveal className="text-xl text-primary md:text-2xl">
+            <p className="text-xl text-primary md:text-2xl">
               {profile.title[locale]} <span className="text-muted-foreground">{profile.tagline[locale]}</span>
             </p>
             <div className="max-w-[66ch] space-y-4 text-pretty text-[1.05rem] leading-[1.75] text-foreground/90">

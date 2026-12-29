@@ -67,7 +67,6 @@ export const projects: Project[] = [
   },
   {
     slug: "movicar",
-    featured: 2,
     kind: "academic",
     category: "ai",
     period: { start: "2026-10", end: "2026-11" },
@@ -130,8 +129,99 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "synapseops",
+    featured: 2,
+    kind: "academic",
+    category: "ai",
+    period: { start: "2026-04", end: "2026-08" },
+    title: { es: "SynapseOps: plataforma MLOps low-code", en: "SynapseOps: low-code MLOps platform" },
+    summary: {
+      es: "Plataforma web para entrenar, desplegar y monitorear modelos de visión por computador desde un lienzo, sin configurar infraestructura. Es el software de mi tesis.",
+      en: "Web platform to train, deploy and monitor computer vision models from a canvas, with no infrastructure setup. It is the software behind my thesis.",
+    },
+    role: {
+      es: "Jefe de proyecto y arquitecto principal, en un equipo de dos con Alfredo Guzmán. Definimos y desarrollamos la plataforma con la asesoría del Ms. Walter Cueva.",
+      en: "Project manager and lead architect in a team of two with Alfredo Guzmán. We designed and built the platform, advised by Walter Cueva, MSc.",
+    },
+    overview: {
+      es: [
+        "En los cursos de machine learning se suele llegar hasta evaluar el modelo. Ponerlo a funcionar exige contenedores, mensajería, registro de versiones y monitoreo, que muchos estudiantes no han usado. SynapseOps reúne esas piezas detrás de un lienzo: el estudiante conecta nodos de ingesta, preprocesamiento, división de datos, hiperparámetros, entrenamiento y despliegue, y ejecuta el flujo.",
+        "El orquestador, en Spring Boot con WebFlux, recibe el flujo y envía el trabajo por Kafka a un motor de entrenamiento en Python con TensorFlow y PyTorch. Cada modelo queda versionado en MLflow. Al desplegar, el orquestador genera el Dockerfile, construye la imagen y levanta un servicio de inferencia propio para ese modelo.",
+        "Todo corre en una sola máquina: nueve servicios que se levantan con Docker Compose, pensados para los equipos de 8 GB de RAM de un laboratorio universitario. El código está en el repositorio público.",
+      ],
+      en: [
+        "Machine learning courses often stop at model evaluation. Running the model takes containers, messaging, version tracking and monitoring, which many students have never used. SynapseOps puts those pieces behind a canvas: the student connects nodes for ingestion, preprocessing, data split, hyperparameters, training and deployment, then runs the pipeline.",
+        "The orchestrator, built with Spring Boot and WebFlux, receives the pipeline and sends the job over Kafka to a Python training engine with TensorFlow and PyTorch. Every model is versioned in MLflow. On deployment, the orchestrator generates the Dockerfile, builds the image and starts an inference service for that model.",
+        "Everything runs on a single machine: nine services started with Docker Compose, sized for the 8 GB RAM computers of a university lab. The code is in the public repository.",
+      ],
+    },
+    highlights: {
+      es: [
+        "Ciclo MLOps completo desde un lienzo, sin escribir infraestructura",
+        "Nueve servicios con un solo comando, en equipos de 8 GB de RAM",
+        "Cada modelo se despliega como una API propia, con verificación de salud",
+        "Detección de deriva de datos con PSI y Evidently",
+        "Mapas Score-CAM que muestran en qué se fija el modelo",
+        "Búsqueda automática de hiperparámetros con Optuna",
+      ],
+      en: [
+        "Full MLOps lifecycle from a canvas, with no infrastructure code",
+        "Nine services with a single command, on 8 GB RAM computers",
+        "Each model is deployed as its own API, with a health check",
+        "Data drift detection with PSI and Evidently",
+        "Score-CAM maps that show what the model looks at",
+        "Automatic hyperparameter search with Optuna",
+      ],
+    },
+    stack: ["Java 21", "Spring Boot", "Python", "FastAPI", "React", "Kafka", "MLflow", "TensorFlow", "PyTorch", "PostgreSQL", "Docker Compose", "Prometheus", "Grafana"],
+    links: [{ label: { es: "Repositorio", en: "Repository" }, href: "https://github.com/Synapse-Ops/SynapseOps-platform", kind: "repo" }],
+    cover: { type: "image", src: "/project/synapseops/lienzo.webp", alt: { es: "Lienzo de SynapseOps con un pipeline de seis nodos conectados, de la ingesta al despliegue", en: "SynapseOps canvas with a pipeline of six connected nodes, from ingestion to deployment" } },
+    logo: "/project/synapseops/logo.webp",
+    videos: [
+      { youtubeId: "dUMN1f0dl3c", title: { es: "SynapseOps en 1 minuto", en: "SynapseOps in 1 minute (in Spanish)" }, duration: "0:59", poster: "/project/synapseops/video-1min.webp" },
+      { youtubeId: "HB-KxI1Ul3s", title: { es: "Presentación funcional, con Alfredo Guzmán", en: "Full walkthrough with Alfredo Guzmán (in Spanish)" }, duration: "5:06", poster: "/project/synapseops/video-funcional.webp" },
+    ],
+    shots: [
+      {
+        src: "/project/synapseops/entrenamiento.webp",
+        width: 1600,
+        height: 900,
+        alt: { es: "Pipeline en ejecución, con el registro de cada época en la consola", en: "Pipeline running, with each epoch logged in the console" },
+        caption: { es: "El entrenamiento en vivo: cada nodo cambia de estado y la consola muestra cada época.", en: "Live training: each node changes state and the console logs every epoch." },
+      },
+      {
+        src: "/project/synapseops/prediccion.webp",
+        width: 1600,
+        height: 900,
+        alt: { es: "Ventana para probar un modelo desplegado con tres dígitos escritos a mano", en: "Window for testing a deployed model with three handwritten digits" },
+        caption: { es: "El modelo ya desplegado reconoce dígitos escritos a mano.", en: "The deployed model recognizes handwritten digits." },
+      },
+    ],
+    facts: [
+      { label: { es: "Entrenamientos completados*", en: "Training runs completed*" }, value: "44/45" },
+      { label: { es: "Despliegues que pasaron la verificación*", en: "Deployments that passed the check*" }, value: "39/39" },
+      { label: { es: "Servicios en Docker Compose", en: "Docker Compose services" }, value: "9" },
+    ],
+    factsNote: {
+      es: "* Registros de la plataforma durante el estudio con estudiantes.",
+      en: "* Platform logs from the study with students.",
+    },
+    architecture: {
+      nodes: [
+        { id: "ui", label: { es: "Lienzo en React", en: "React canvas" }, group: "client" },
+        { id: "orq", label: { es: "Orquestador (Spring)", en: "Orchestrator (Spring)" }, group: "service" },
+        { id: "ml", label: { es: "Motor ML (Python)", en: "ML engine (Python)" }, group: "service" },
+        { id: "model", label: { es: "Servicio del modelo", en: "Model service" }, group: "service" },
+        { id: "pg", label: "PostgreSQL", group: "data" },
+        { id: "kafka", label: "Kafka", group: "data" },
+        { id: "mlflow", label: "MLflow", group: "data" },
+        { id: "obs", label: "Prometheus + Grafana", group: "external" },
+      ],
+      edges: [["ui", "orq"], ["orq", "pg"], ["orq", "kafka"], ["kafka", "ml"], ["ml", "mlflow"], ["model", "obs"]],
+    },
+  },
+  {
     slug: "face-recognition-ml",
-    featured: 3,
     kind: "academic",
     category: "ai",
     period: { start: "2025-06", end: "2025-11" },

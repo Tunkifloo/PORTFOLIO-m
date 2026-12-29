@@ -19,14 +19,14 @@ export const profile = {
   location: { es: "Trujillo, Perú", en: "Trujillo, Peru" } satisfies L,
   bio: {
     es: [
-      "Desarrollador Full Stack con especialización en Arquitectura de Software (TECSUP). Trabajo principalmente con Java y Spring Boot, Python y TypeScript (Angular, React).",
+      "Desarrollador Full Stack, egresado de Ingeniería de Computación y Sistemas (UPAO) y con especialización en Arquitectura de Software (TECSUP). Trabajo principalmente con Java y Spring Boot, Python y TypeScript (Angular, React).",
       "He desarrollado productos y sistemas a medida: un SaaS para cocheras, módulos de ERP, facturación electrónica y automatizaciones de WhatsApp con agentes de IA.",
-      "Ahora trabajo como freelance y busco un equipo al que sumarme. En la universidad hice proyectos de visión computacional y sistemas multiagente.",
+      "Ahora trabajo como freelance y busco un equipo al que sumarme. Mi tesis fue SynapseOps, una plataforma MLOps low-code que evaluamos con 62 estudiantes; el artículo está en revisión en IEEE Transactions on Education.",
     ],
     en: [
-      "Full Stack developer with a specialization in Software Architecture (TECSUP). I work mainly with Java and Spring Boot, Python and TypeScript (Angular, React).",
+      "Full Stack developer. I completed Computer and Systems Engineering at UPAO and a specialization in Software Architecture at TECSUP. I work mainly with Java and Spring Boot, Python and TypeScript (Angular, React).",
       "I have built products and custom systems: a parking SaaS, ERP modules, e-invoicing, and WhatsApp automations with AI agents.",
-      "I currently freelance and I am looking for a team to join. At university I built computer vision projects and multi-agent systems.",
+      "I currently freelance and I am looking for a team to join. My thesis was SynapseOps, a low-code MLOps platform we evaluated with 62 students; the article is under review at IEEE Transactions on Education.",
     ],
   } satisfies L<string[]>,
   photo: { avatar: "/profile/avatar.webp", portrait: "/profile/portrait.webp" },
@@ -72,9 +72,9 @@ export const education: {
     short: "UPAO",
     logo: "/education/upao.webp",
     logoFill: true,
-    degree: { es: "Ingeniería de Computación y Sistemas de Información", en: "B.S. in Computer and Information Systems Engineering" },
+    degree: { es: "Ingeniería de Computación y Sistemas", en: "Computer and Systems Engineering" },
     period: { start: "2021-04", end: "2026-12" },
-    note: { es: "Egreso previsto en dic 2026", en: "Expected graduation: Dec 2026" },
+    note: { es: "Egresado · tesis sustentada y aprobada", en: "Program completed · thesis defended and approved" },
   },
   {
     id: "tecsup",

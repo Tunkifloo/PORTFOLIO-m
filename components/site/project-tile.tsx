@@ -33,8 +33,8 @@ export function ProjectTile({
         locale={locale}
         priority={priority}
         compact={size === "md"}
-        sizes={size === "lg" ? "(min-width: 1024px) 58vw, 100vw" : "(min-width: 1024px) 40vw, 100vw"}
-        className={cn("rounded-t-md border-b", size === "lg" ? "aspect-[3/2]" : "aspect-[16/7]")}
+        sizes={size === "lg" ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 40vw, 100vw"}
+        className={cn("rounded-t-md border-b", size === "lg" ? "aspect-[16/10] sm:aspect-[16/9]" : "aspect-[16/7]")}
       />
       <div className={cn("flex flex-1 flex-col gap-3", size === "lg" ? "p-5 md:p-6" : "p-4 md:p-5")}>
         <h3 className={cn("font-sans font-semibold tracking-tight text-balance", size === "lg" ? "text-2xl md:text-[1.75rem]" : "text-lg md:text-xl")}>

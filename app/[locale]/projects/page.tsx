@@ -26,7 +26,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
   return (
     <div className="container py-12 md:py-16">
       <Session command={d.projects.command} immediate markSeen headingLevel="p" path={`~/${d.nav.projects}`} className="space-y-8">
-        <div data-reveal className="space-y-3">
+        <div className="space-y-3">
           <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">{d.meta.projects}</h1>
           <p className="max-w-[62ch] text-pretty text-lg leading-relaxed text-muted-foreground">{d.projects.lead}</p>
         </div>

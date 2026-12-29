@@ -43,6 +43,8 @@ A full stack developer with an architecture foundation who ships complete produc
 
 - Parkio: live site https://www.parkioperu.com, brand SVGs and screenshots in `public/project/parkio/`.
 - MOVICAR: public repo, 47/47 tests and 14/14 scenarios per its README; screenshot pending.
+- SynapseOps: public repo, two YouTube videos, platform logs (44/45 training runs, 39/39 deployments passing health check). Team of two with Alfredo Guzmán. Load-test latency is not used: the capstone report shows two conflicting runs.
+- Research (`lib/content/research.ts`): thesis defended and approved on 2026-12-22 (N = 62) and an article under review at IEEE Transactions on Education. Never say "published" or host the PDF until it is accepted; results describe a change, not causation.
 - Face recognition: 85-92% test accuracy, 25+ endpoints, 95% coverage (confirmed by the owner).
 - Certifications with PDFs in `public/certs/` and public validator URLs.
 - Must not fabricate: availability percentages, speed-ups, team sizes beyond the confirmed 5 at Plenamente, client logos or testimonials. Old metrics (99.9%, 60%, 40%, MVP 25% early, 92% IoT accuracy, 1000+ readings/min) were removed on purpose.

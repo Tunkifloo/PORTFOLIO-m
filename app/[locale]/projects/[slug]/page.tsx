@@ -6,6 +6,9 @@ import { ArrowLeft, ArrowRight, ExternalLink, Github } from "lucide-react"
 import { isLocale, locales, type Locale } from "@/lib/i18n/config"
 import { formatPeriod, getDictionary, href } from "@/lib/i18n/dictionary"
 import { getProject, projectRedirects, projects } from "@/lib/content/projects"
+import { research } from "@/lib/content/research"
+import { ResearchPeople } from "@/components/site/research-people"
+import { VideoEmbed } from "@/components/site/video-embed"
 import { Session } from "@/components/site/session"
 import { ProjectCover } from "@/components/site/project-cover"
 import { ArchDiagram } from "@/components/site/arch-diagram"
@@ -49,7 +52,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
       </Link>
 
       <Session command={`cat ${slug}/${d.projects.overview}`} immediate markSeen headingLevel="p" path={`~/${d.nav.projects}`} className="mt-8 space-y-10">
-        <header data-reveal className="space-y-5">
+        <header className="space-y-5">
           <div className="flex items-start gap-4">
             {project.logo && <Image src={project.logo} alt="" width={44} height={44} className="mt-1.5 h-11 w-11 shrink-0" />}
             <h1 className="max-w-4xl text-balance text-4xl font-semibold leading-[1.05] tracking-tight md:text-6xl">{project.title[locale]}</h1>
@@ -84,7 +87,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
             locale={locale}
             priority
             sizes="(min-width: 1280px) 1216px, 100vw"
-            imageRatio="aspect-[16/10]"
+            imageRatio={project.slug === "synapseops" ? "aspect-video" : "aspect-[16/10]"}
             className={project.cover.type === "image" ? undefined : "aspect-[16/7]"}
           />
         </div>
@@ -99,6 +102,29 @@ export default async function ProjectPage({ params }: { params: Params }) {
                 ))}
               </div>
             </section>
+
+            {project.videos && (
+              <section data-reveal className="space-y-4">
+                <h2 className="font-mono text-sm text-primary">## {d.projects.videos}</h2>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  {project.videos.map((v) => (
+                    <VideoEmbed key={v.youtubeId} youtubeId={v.youtubeId} title={v.title[locale]} duration={v.duration} poster={v.poster} labels={{ play: d.projects.play, external: d.projects.openYoutube, close: d.about.close }} />
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {project.shots && (
+              <section data-reveal className="space-y-4">
+                <h2 className="font-mono text-sm text-primary">## {d.projects.screens}</h2>
+                {project.shots.map((s) => (
+                  <figure key={s.src} className="pane overflow-hidden">
+                    <Image src={s.src} alt={s.alt[locale]} width={s.width} height={s.height} sizes="(min-width: 1024px) 60vw, 100vw" className="h-auto w-full" />
+                    <figcaption className="border-t px-4 py-3 text-sm text-muted-foreground">{s.caption[locale]}</figcaption>
+                  </figure>
+                ))}
+              </section>
+            )}
 
             {project.architecture && (
               <section data-reveal className="space-y-4">
@@ -138,6 +164,26 @@ export default async function ProjectPage({ params }: { params: Params }) {
                     </div>
                   ))}
                 </dl>
+                {project.factsNote && <p className="border-t px-4 py-3 text-xs leading-relaxed text-muted-foreground">{project.factsNote[locale]}</p>}
+              </div>
+            )}
+            {research.projectSlug === project.slug && (
+              <div className="pane">
+                <div className="pane-title">{d.projects.research}</div>
+                <ul className="space-y-3 p-4 text-sm leading-relaxed text-foreground/90">
+                  {research.outputs.map((o) => (
+                    <li key={o.id}>
+                      <span className="font-mono text-primary">{o.type[locale]}</span> · {o.status[locale]}
+                      <span className="block text-muted-foreground">{o.detail[locale]}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="border-t p-4">
+                  <ResearchPeople locale={locale} compact />
+                </div>
+                <Link href={href("/research", locale)} className="flex items-center gap-2 border-t px-4 py-3 font-mono text-xs text-primary hover:underline">
+                  {d.projects.researchLink} <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                </Link>
               </div>
             )}
             <div className="pane">
